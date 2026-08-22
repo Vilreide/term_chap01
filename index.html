@@ -1,21 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <title>Chapitre 1 : Raisonnement par récurrence</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Assets VENDORISÉS en local (déterminisme + hors-ligne). -->
-  <link rel="stylesheet" href="vendor/reveal/reveal.css">
-  <link rel="stylesheet" href="vendor/reveal/moon.css">
+  <!-- Reveal -->
+  <link href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css" rel="stylesheet"/> <!-- Reveal -->
+  <link href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/moon.css" rel="stylesheet"/> <!-- Reveal -->
+  <link href="https://fonts.googleapis.com/css2?family=Computer+Modern+Serif&amp;display=swap" rel="stylesheet"><!-- Police computer modern (latex) -->
 
   <style>
-    @font-face { font-family: 'Computer Modern Serif'; font-weight: normal; font-style: normal;
-                 src: url('vendor/fonts/cmunrm.woff') format('woff'); font-display: swap; }
-    @font-face { font-family: 'Computer Modern Serif'; font-weight: bold;   font-style: normal;
-                 src: url('vendor/fonts/cmunbx.woff') format('woff'); font-display: swap; }
-    @font-face { font-family: 'Computer Modern Serif'; font-weight: normal; font-style: italic;
-                 src: url('vendor/fonts/cmunti.woff') format('woff'); font-display: swap; }
     body, .reveal {
       font-family: 'Computer Modern Serif', serif;
       background-color: black;
@@ -123,39 +118,99 @@
       <!-- I/ Pourquoi une preuve, pas une vérification -->
       <!---->
 
-      <section>
+      <!-- 1) Une conjecture qui trompe -->
+      <section data-auto-animate>
         <h2>I/ Pourquoi une preuve, pas une vérification</h2>
       </section>
-
-      <section>
+      <section data-auto-animate data-transition="none">
+        <h2>I/ Pourquoi une preuve, pas une vérification</h2>
         <h3>1) Une conjecture qui trompe</h3>
-        <div class="exemple no-label">
-          <span class="bloc-titre" style="color:rgb(77,77,236);">Exemple (accroche) :</span>
-          Pour \(n=0,1,2,\dots,39\), le nombre \(n^2+n+41\) est <b>premier</b> (\(n=0\to41\),
-          \(n=1\to43\), \(n=2\to47,\dots\)). On pourrait conjecturer qu'il est premier pour
-          <b>tout</b> \(n\in\N\). Pourtant, dès \(n=40\) :
-          \[40^2+40+41=1\,681=41^2\]
-          qui <b>n'est pas premier</b>. Aucun nombre fini de vérifications, même \(40\), ne
-          prouve « pour tout \(n\) » : il faut un raisonnement qui couvre tous les rangs
-          <b>d'un coup</b>.
+        <div class="exemple fragment">
+          Pour $n\in\N$, étudions le nombre $n^2+n+41$.
+          <span class="fragment">
+            $n=0 \quad\to\quad 0^2+0+41=41\quad$ qui est premier
+          </span>
+        </div>
+      </section>
+      <section data-auto-animate data-transition="none">
+        <h2>I/ Pourquoi une preuve, pas une vérification</h2>
+        <h3>1) Une conjecture qui trompe</h3>
+        <div class="exemple">
+          Pour $n\in\N$, étudions le nombre $n^2+n+41$.
+          <span>
+            $n=1 \quad\to\quad 1^2+1+41=43\quad$ qui est premier
+          </span>
+        </div>
+      </section>
+      <section data-auto-animate data-transition="none">
+        <h2>I/ Pourquoi une preuve, pas une vérification</h2>
+        <h3>1) Une conjecture qui trompe</h3>
+        <div class="exemple">
+          Pour $n\in\N$, étudions le nombre $n^2+n+41$.
+          <span>
+            $n=2 \quad\to\quad 2^2+2+41=47\quad$ qui est premier
+          </span>
+        </div>
+      </section>
+      <section data-auto-animate data-transition="none">
+        <h2>I/ Pourquoi une preuve, pas une vérification</h2>
+        <h3>1) Une conjecture qui trompe</h3>
+        <div data-id="lol" class="exemple">
+          Pour $n\in\N$, étudions le nombre $n^2+n+41$.
+          <span>
+            $n=3 \quad\to\quad 3^2+3+41=53\quad$ qui est premier
+          </span>
+        </div>
+      </section>
+      <section data-auto-animate>
+        <div data-id="lol" class="exemple no-label">
+          <span>
+            Au regard des précédents calculs, on pourrait raisonnablement conjecturer que le nombre $n^2+n+41$
+	          est premier pour tout $n\in\N$.
+          </span>
+          <span class="fragment">
+            Et c'est le cas ! Jusqu'à  $n=39$... Mais pour $n=40$ :
+          </span>
+          <span class="fragment">
+            \[ 40^2+40+41=1\,681=41^2 \]
+          </span>
+        </div>
+      </section>
+      
+      <section>
+        <div data-id="lol" class="exemple no-label">
+          Aucun nombre fini de vérifications, même s'il est très grand (imaginons 10 000 vérifications),
+          ne peut prouver une propriété « pour tout $n$ » :
+          <b class="fragment">une vérification n'est pas une preuve.</b>
+          <div class="fragment">
+            Il nous faut donc un raisonnement qui couvre tous les rangs d'un coup.
+          </div>
         </div>
       </section>
 
-      <section>
+
+      <!-- 2) Le principe de récurrence -->
+
+      <section data-transition="none">
         <h3>2) Le principe de récurrence</h3>
-        <div class="theoreme no-label" style="font-size:0.88em;">
-          <span class="bloc-titre" style="color:red;">Théorème (principe de récurrence) :</span>
-          Soit \(P(n)\) une propriété dépendant d'un entier \(n\), et \(n_0\in\N\) un rang de
-          départ. Si :
-          <ul style="margin:0.4em 0 0.4em 1.1em;">
-            <li>(i) \(P(n_0)\) est vraie (<b>initialisation</b>) ;</li>
-            <li>(ii) pour tout \(n\geqslant n_0\), \(P(n)\Rightarrow P(n+1)\) (<b>hérédité</b>) ;</li>
-          </ul>
-          alors \(P(n)\) est vraie pour tout entier \(n\geqslant n_0\).
-          <div style="margin-top:0.4em;">
-            Image : une <b>chaîne de dominos</b> &mdash; le premier tombe (initialisation), et
-            chaque domino qui tombe fait tomber le suivant (hérédité) : toute la file tombe,
-            jusqu'à l'infini &mdash; voir l'animation qui suit.
+        <div class="theoreme fragment" style="font-size: 0.9em;">
+            <p class="fragment">Soit $P(n)$ une propriété dépendant d'un entier $n$, et $n_0\in\mathbb{N}$ un rang de départ (souvent $n_0=0$). Le <strong style="color: red;">principe de récurrence</strong> s'énonce ainsi :</p>
+        
+          <div class="fragment" style="display: flex; align-items: center; justify-content: center; border: 4px solid red; background-color: rgb(255, 221, 221); padding: 5px 5px; margin-top: 10px;">
+              <div class="fragment" style="width: 3%; text-align: center;">
+                  <strong>Si</strong>
+              </div>
+              <div class="fragment" style="width: 55%; text-align: center;">
+                  \[
+                      \left\{\begin{array}{l}
+                          P(n_0)\text{ est vraie} \\
+                          \forall n\geqslant n_0, P(n)\Rightarrow P(n+1)
+                      \end{array}\right.
+                  \]
+              </div>
+              <div class="fragment" style="width: 39%; text-align: center;">
+                  <strong>alors</strong> $P(n)$ est vraie pour tout entier $n\geqslant n_0$.
+              </div>
           </div>
         </div>
       </section>
@@ -163,10 +218,9 @@
       <!-- @anim domino : slide pleine, sans titre -->
       <section>
         <div style="text-align:center; margin-top:0.4em;">
-          <video class="video-fragment fragment" width="75%" muted playsinline preload="auto" style="display:block;margin:auto;">
-            <source src="../media/domino.mp4" type="video/mp4">
+          <video class="video-fragment fragment" width="100%" muted playsinline preload="auto" style="display:block;margin:auto;">
+            <source src="media/domino.mp4" type="video/mp4">
           </video>
-          <span style="font-size:0.6em; font-style:italic; color:#d4ff00;">animation : les dominos tombent un par un &mdash; le premier (rouge, initialisation) renverse le suivant à chaque étape (\(P(n)\Rightarrow P(n+1)\))</span>
         </div>
       </section>
 
@@ -605,8 +659,8 @@
   </div>
 
   <!-- Scripts VENDORISÉS en local -->
-  <script src="vendor/reveal/reveal.js"></script>
-  <script src="vendor/mathjax/tex-mml-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
 
   <!-- Init Reveal + re-typeset MathJax à chaque fragment / changement de slide -->
   <script>
